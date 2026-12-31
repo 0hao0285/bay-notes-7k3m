@@ -74,7 +74,7 @@ const icons=[
 '<path d="M31 53Q23 74 62 65T78 46" fill="none"/><path d="M17 54l30-34 15 12-30 32Z" fill="#82c9bf"/><circle cx="60" cy="20" r="17" fill="#f5b3aa"/><path d="M47 10l25 21M34 42l5 4" fill="none"/>',
 '<rect x="22" y="3" width="48" height="66" rx="8" fill="#a6d3bd"/><path d="M22 29h48M30 14v7m0 17v14"/><path d="M43 7l18 3-3 14-18-3Z" fill="#fff7da"/><circle cx="52" cy="10" r="3" fill="#ef8b60"/>',
 '<path d="M32 24V11h26v13" fill="none" stroke-width="6"/><rect x="9" y="20" width="72" height="45" rx="8" fill="#dd9b62"/><path d="M24 20v45m42 0V20" stroke="#76463a" stroke-width="7"/><rect x="36" y="35" width="18" height="15" rx="3" fill="#ffdb71"/><path d="M45 41v4"/>',
-dog(44,41,.73,true),
+dog(45,38,.82,false),
 '<path d="M21 21h48l-6 46H27Z" fill="#98b6ba"/><path d="M35 31l2 25m17 0 2-25M20 20l13-16 11 10 12-5 13 12" fill="#fff6ea"/>',
 '<path d="M57 31h12q22 4 0 20H54" fill="#fff6eb"/><path d="M16 25h48q0 40-24 40T16 25Z" fill="#fff5db"/><ellipse cx="40" cy="25" rx="24" ry="6" fill="#975633"/><path d="M30 13q-6-5 0-10m17 10q-6-5 0-10" fill="none" stroke="white"/><path fill="#ed8b7c" d="M40 42q-11-11-9 2l9 8 9-8q2-13-9-2Z"/>']
 const names=['海边相框','小火锅','麦克风','冰箱','行李箱','值班小狗','纸篓','咖啡'],pos=[[14,19],[49,62],[84,60],[85,20],[20,83],[49,39],[84,84],[49,15]]
@@ -164,7 +164,7 @@ start:()=>'<div class="tag">跨年特别调查局　/　NO. 1231</div><h1>宝宝
 intro:()=>head('12.31　/　档案 01','有人把新年藏起来了')+cover+paper('当事人：你的宝宝<br>任职时间：2023 年 7 月至今<br>当前状态：认真想你中<br>可疑行为：偷偷收集贝壳、锅铲和点歌卡。')+tip('两只小狗负责看守物证。其中一只，摸五下就会招供。全程静音，随时可以停。')+link('进去看看','room','main'),
 room,puzzle,pot,music,food,order,lock,
 found:()=>head('物证入袋','找到'+things[s.i]+'啦')+(s.i===0?photo(0,shore()):'')+evidence(s.i)+(s.i===3?coupon(0):'')+link('继续搜查','room','main'),
-egg:()=>head('隐藏档案　✦　'+s.eggs.length+'/3',names[s.i])+cover+paper(['值班小狗交出一枚狗狗币。凭此币，下次散步可以随时停下来要一个抱抱。','废弃草稿一：祝宝宝工作顺利，万事如意……怎么像给领导拜年？<br><br>草稿二：算了，直说吧。宝宝，我想你了。','咖啡到账！电量从 1% 跳到 100%。谢谢宝宝，我又赛博重生啦！☕'][s.i-5])+back(),
+egg:()=>head('隐藏档案　✦　'+s.eggs.length+'/3',names[s.i])+(s.i===5?svg(360,157,'<rect width="360" height="157" fill="#ffebc8" stroke="none"/><circle cx="178" cy="80" r="73" fill="#fff6dd" stroke="none"/>'+heart(77,63,.89)+heart(103,42,.48)+dog(173,83,1.56,false,'stand',-5)+'<g transform="translate(220 112) rotate(10)"><circle r="24" fill="#ffbe4b"/><circle r="19" fill="#ae652c" stroke="#ffdf85"/>'+paw(0,0,1.55)+'</g>'+heart(272,54,.7)):cover)+paper(['值班小狗交出一枚狗狗币。凭此币，下次散步可以随时停下来要一个抱抱。','废弃草稿一：祝宝宝工作顺利，万事如意……怎么像给领导拜年？<br><br>草稿二：算了，直说吧。宝宝，我想你了。','咖啡到账！电量从 1% 跳到 100%。谢谢宝宝，我又赛博重生啦！☕'][s.i-5])+back(),
 restore:()=>head('续玩','找回昨晚的信封')+tip('换浏览器时可恢复第一份礼物的种类和第二章入口。口味、彩蛋和第二天的选择留在原设备。')+'<input id="recover" placeholder="输入第一天结束时的口令">'+stack(main('找回信封','recover()'),link('返回','start','flat')),
 night:()=>head('12.31　/　已结案','还有一封明年的信')+cover+coupon(0)+'<div class="ticket">截图保存续玩口令<h2>'+code()+'</h2>北京时间 1 月 1 日零点，信封自动解锁。<br>同一浏览器直接回来就好。</div>'+stack(btn(newYear()?'打开元旦信封':'检查新年信封','advance()','main'),link('查看证据和小彩蛋','album'),back()),
 morning:day2,map,
